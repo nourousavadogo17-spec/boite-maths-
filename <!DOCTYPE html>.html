@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="theme-color" content="#f5f7ff">
+        <title>Ma boîte à maths</title>
+          <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+            <style>
+                :root {
+                          font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+                                color: #20243a;
+                                      background: #f5f7ff;
+                                            font-synthesis: none;
+                }
+
+                    * { box-sizing: border-box; }
+
+                        body {
+                                  margin: 0;
+                                        min-height: 100vh;
+                                              padding: 28px 16px;
+                                                    background:
+                                                            radial-gradient(ellipse at 10% 0%, #e1e8ff 0, transparent 38%),
+                                                                    #f5f7ff;
+                        }
+
+                            main { width: min(100%, 760px); margin: 0 auto; }
+
+                                header { margin: 12px 0 24px; }
+                                    header p { margin: 8px 0 0; color: #68708a; }
+
+                                        h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); }
+                                            h2 { margin: 0 0 8px; font-size: 1.25rem; }
+                                                p { line-height: 1.55; }
+
+                                                    .card {
+                                                              margin: 16px 0;
+                                                                    padding: clamp(18px, 4vw, 28px);
+                                                                          border: 1px solid #e8eaf3;
+                                                                                border-radius: 20px;
+                                                                                      background: #fff;
+                                                                                            box-shadow: 0 10px 32px #26346b0d;
+                                                    }
+
+                                                        .eyebrow {
+                                                                  margin: 0 0 6px;
+                                                                        color: #5967d9;
+                                                                              font-size: .78rem;
+                                                                                    font-weight: 800;
+                                                                                          letter-spacing: .08em;
+                                                                                                text-transform: uppercase;
+                                                        }
+
+                                                            .hint, .note { color: #68708a; }
+                                                                .note { font-size: .9rem; }
+
+                                                                    label {
+                                                                              display: block;
+                                                                                    margin: 18px 0 7px;
+                                                                                          font-weight: 700;
+                                                                    }
+
+                                                                        select, input, textarea, button {
+                                                                                  width: 100%;
+                                                                                        padding: 12px 14px;
+                                                                                              border: 1px solid #dce0ec;
+                                                                                                    border-radius: 12px;
+                                                                                                          font: inherit;
+                                                                        }
+
+                                                                            select, input, textarea { background: #fff; color: inherit; }
+                                                                                textarea { min-height: 130px; resize: vertical; }
+
+                                                                                    :focus-visible {
+                                                                                              outline: 3px solid #aeb8ff;
+                                                                                                    outline-offset: 2px;
+                                                                                    }
+
+                                                                                        button {
+                                                                                                  margin-top: 10px;
+                                                                                                        border: 0;
+                                                                                                              background: #4b5bd5;
+                                                                                                                    color: white;
+                                                                                                                          font-weight: 750;
+                                                                                                                                cursor: pointer;
+                                                                                                                                      transition: background .15s, transform .15s;
+                                                                                        }
+
+                                                                                            button:hover { background: #3948bd; }
+                                                                                                button:active { transform: translateY(1px); }
+                                                                                                    button:disabled { opacity: .65; cursor: wait; }
+
+                                                                                                        button.secondary {
+                                                                                                                  border: 1px solid #dfe3ff;
+                                                                                                                        background: #f0f2ff;
+                                                                                                                              color: #3948bd;
+                                                                                                        }
+                                                                                                            button.secondary:hover { background: #e5e9ff; }
+
+                                                                                                                .question {
+                                                                                                                          margin: 22px 0 14px;
+                                                                                                                                padding: 24px 16px;
+                                                                                                                                      border-radius: 16px;
+                                                                                                                                            background: linear-gradient(135deg, #f1f3ff, #f8f2ff);
+                                                                                                                                                  text-align: center;
+                                                                                                                                                        font-size: clamp(1.3rem, 5vw, 1.8rem);
+                                                                                                                                                              font-weight: 800;
+                                                                                                                }
+
+                                                                                                                    .status {
+                                                                                                                              min-height: 1.5em;
+                                                                                                                                    margin-bottom: 0;
+                                                                                                                                          font-weight: 650;
+                                                                                                                    }
+
+                                                                                                                        .score {
+                                                                                                                                  margin: 12px 0 0;
+                                                                                                                                        color: #68708a;
+                                                                                                                                              font-size: .95rem;
+                                                                                                                        }
+
+                                                                                                                            .results p {
+                                                                                                                                      margin: 10px 0 0;
+                                                                                                                                            padding: 10px 12px;
+                                                                                                                                                  border-radius: 10px;
+                                                                                                                                                        background: #f5f6fb;
+                                                                                                                            }
+
+                                                                                                                                code { overflow-wrap: anywhere; }
+                                                                                                                                    footer { padding: 10px 4px; color: #68708a; font-size: .85rem; }
+                                                                                                                                      </style>
+                                                                                                                                      </head>
+                                                                                                                                      <body>
+                                                                                                                                        <main>
+                                                                                                                                            <header>
+                                                                                                                                                  <h1>🧮 Ma boîte à maths</h1>
+                                                                                                                                                        <p>Entraîne-toi avec des exercices ou fais vérifier les opérations d’une feuille.</p>
+                                                                                                                                                            </header>
+
+                                                                                                                                                                <section class="card" aria-labelledby="titre-exercices">
+                                                                                                                                                                      <p class="eyebrow">Entraînement</p>
+                                                                                                                                                                            <h2 id="titre-exercices">Un exercice à la fois</h2>
+
+                                                                                                                                                                                  <label for="niveau">Choisis ton niveau</label>
+                                                                                                                                                                                        <select id="niveau">
+                                                                                                                                                                                                <option value="primaire">Primaire</option>
+                                                                                                                                                                                                        <option value="college">Collège</option>
+                                                                                                                                                                                                                <option value="lycee">Lycée</option>
+                                                                                                                                                                                                                        <option value="superieur">Supérieur</option>
+                                                                                                                                                                                                                              </select>
+
+                                                                                                                                                                                                                                    <div class="question" id="question" aria-live="polite      </div>
+
+                                                                                                                                                                                                                                          <label for="reponse">Ta réponse</label>
+                                                                                                                                                                                                                                                <input id="reponse" type="number" step="any" inputmode="decimal"
+                                                                                                                                                                                                                                                             placeholder="Écris un nombre">
+
+                                                                                                                                                                                                                                                                   <button id="verifier">Vérifier ma réponse</button>
+                                                                                                                                                                                                                                                                         <button class="secondary" id="nouveau">Nouvel exercice</button>
+                                                                                                                                                                                                                                                                               <p class="status" id="message" aria-live="polite"></p>
+                                                                                                                                                                                                                                                                                     <p class="score" id="score">Score : 0 bonne réponse sur 0</p>
+                                                                                                                                                                                                                                                                                         </section>
+
+                                                                                                                                                                                                                                                                                             <section class="card" aria-labelledby="titre-scan">
+                                                                                                                                                                                                                                                                                                   <p class="eyebrow">Correction d’une feuille</p>
+                                                                                                                                                                                                                                                                                                         <h2 id="titre-scan">Photographie ou image</h2>
+                                                                                                                                                                                                                                                                                                               <p class="note">
+                                                                                                                                                                                                                                                                                                                       Le texte manuscrit peut être mal lu. Vérifie le texte reconnu avant de lancer
+                                                                                                                                                                                                                                                                                                                               la correction. La correction automatique porte sur les opérations simples.
+                                                                                                                                                                                                                                                                                                                                     </p>
+
+                                                                                                                                                                                                                                                                                                                                           <label for="document">Choisis une image ou prends une photo</label>
+                                                                                                                                                                                                                                                                                                                                                 <input id="document" type="file" accept="image/*" capture="environment">
+
+                                                                                                                                                                                                                                                                                                                                                       <button id="lire">Lire le document</button>
+                                                                                                                                                                                                                                                                                                                                                             <      <textarea id="texteReconnu" placeholder="Exemple
+                }
